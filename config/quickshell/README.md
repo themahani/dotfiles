@@ -42,9 +42,10 @@ does not uninstall old packages or terminate your running desktop processes.
 - `lock/`: the session lock (`WlSessionLock`). Each output gets the blurred
   wallpaper and the bar's locked variant (lock label, notification count
   without content, media, keyboard layout, status icons opening brightness,
-  volume and power). The focused output adds the clock, account, password
-  field, fingerprint prompt and player. Password and fingerprint are two PAM
-  sessions running side by side, and whichever succeeds first unlocks:
+  volume and power), plus the same clock, account, password field and
+  fingerprint prompt; typing on any output fills every field. Password and
+  fingerprint are two PAM sessions running side by side, and whichever
+  succeeds first unlocks:
   `lock/pam/password` is a password-only copy of system-auth (a test fails
   when their auth or account rules differ), and
   `lock/pam/fingerprint` listens with pam_fprintd while someone is at the lock

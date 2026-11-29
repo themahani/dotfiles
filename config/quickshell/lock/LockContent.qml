@@ -5,8 +5,9 @@ import "../components"
 import "../services"
 import "../theme"
 
-// Clock, date, account, password field, status line and player. Every output
-// shows the same content, and all password fields share Lock.password.
+// Clock, date, account, password field and status line. Every output shows
+// the same content, and all password fields share Lock.password. The player
+// lives in the locked bar's media chip.
 Item {
     id: root
     property string userName: Quickshell.env("USER") || ""
@@ -127,11 +128,6 @@ Item {
                     font.weight: Font.Normal
                     color: Lock.fingerprint === "mismatch" ? Theme.error : Theme.onSurfaceVariantColor
                 }
-            }
-            Item { width: 1; height: 24 }
-            LockMedia {
-                anchors.horizontalCenter: parent.horizontalCenter
-                visible: Players.player !== null
             }
         }
     }
