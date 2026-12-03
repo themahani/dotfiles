@@ -9,6 +9,9 @@ import "../theme"
 WlSessionLockSurface {
     id: surface
     color: Theme.surface
+    // A new surface, at lock or when an output comes back after a suspend,
+    // needs the keyboard handed to it.
+    Component.onCompleted: Lock.grabKeyboard()
     // Pointer motion on any output starts the fingerprint scan; keys do it
     // in the password field. Qt repeats hover events for a still pointer
     // whenever the scene repaints, such as the text cursor blinking, so only

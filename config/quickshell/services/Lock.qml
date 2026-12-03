@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Pam
 
@@ -69,6 +70,19 @@ Singleton {
         present = false;
         presence.stop();
     }
+    // Hyprland gives the keyboard to a lock surface only when the pointer
+    // moves over it. A suspend takes the outputs away, and the lock surfaces
+    // made for them on wake-up get no keyboard until the mouse moves. Warping
+    // the pointer to where it already is makes Hyprland give the keyboard to
+    // the lock surface under it; every surface's field shares the password.
+    function grabKeyboard() { if (locked) keyboard.restart(); }
+    Timer {
+        id: keyboard
+        interval: 300
+        onTriggered: if (root.locked) Hyprland.dispatch(
+            "function() local p = hl.get_cursor_pos(); if p then hl.dispatch(hl.dsp.cursor.move({ x = p.x, y = p.y })) end end")
+    }
+
     // Key presses and pointer motion on the lock screen.
     function activity() {
         if (!locked || sleeping) return;
@@ -222,7 +236,7 @@ Singleton {
         }
     }
     // Someone opened the lid or pressed a key, so treat the wake-up as input.
-    Timer { id: afterWake; interval: 2000; onTriggered: { root.present = false; root.activity(); } }
+    Timer { id: afterWake; interval: 2000; onTriggered: { root.present = false; root.activity(); root.grabKeyboard(); } }
 
     // Whether this account has fingerprints enrolled on any reader.
     Process {
