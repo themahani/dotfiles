@@ -8,6 +8,7 @@ import "../theme"
 Rectangle {
     id: root
     function focusInput() { input.forceActiveFocus(); }
+    function refocus() { if (Lock.locked && Panels.open === "" && !input.activeFocus) input.forceActiveFocus(); }
     implicitWidth: 380
     implicitHeight: 56
     radius: 28
@@ -40,6 +41,12 @@ Rectangle {
         onAccepted: Lock.submit()
         Keys.onPressed: event => { Lock.activity(); event.accepted = false; }
         Keys.onEscapePressed: Lock.password = ""
+        // The field keeps the focus unless a panel takes it. A USB keyboard
+        // drops off during suspend and Hyprland removes it without a
+        // keyboard leave, so Qt deactivates the window and clears its focus.
+        // It never reactivates the window when the keyboard comes back, but
+        // Hyprland still sends the keys here, and they reach a focused field.
+        onActiveFocusChanged: if (!activeFocus) Qt.callLater(root.refocus)
         Accessible.name: "Password"
     }
     StyledText {

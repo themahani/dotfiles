@@ -30,10 +30,6 @@ Item {
         function onOpenChanged() { if (Panels.open === "") password.focusInput(); }
     }
     Component.onCompleted: password.focusInput()
-    // A VT switch, which the kernel also does on suspend, takes the keyboard
-    // away from the lock window. Take the focus back when it returns.
-    readonly property bool windowActive: Window.active
-    onWindowActiveChanged: if (windowActive && Panels.open === "") password.focusInput()
 
     Column {
         anchors.horizontalCenter: parent.horizontalCenter
